@@ -1,5 +1,11 @@
 import { Link } from 'react-router-dom';
-import { ORDER_TIME_STEP_MINUTES, formatTimeInputValue } from '../../../shared/orderTiming.js';
+import {
+  ORDER_TIME_STEP_MINUTES,
+  PICKUP_LEAD_MINUTES,
+  formatTimeInputValue,
+  getOrderingWindowEnd,
+  getOrderingWindowStart,
+} from '../../../shared/orderTiming.js';
 import { formatPrice } from '../../utils/formatPrice';
 import { calculateDeliveryFee } from '../../utils/pricing';
 
@@ -48,6 +54,8 @@ function CheckoutForm({
   onSubmit,
 }) {
   const currentDeliveryFee = calculateDeliveryFee(totals.subtotal, 'delivery');
+  const openingTime = formatTimeInputValue(getOrderingWindowStart());
+  const closingTime = formatTimeInputValue(getOrderingWindowEnd());
   const preferredTimeOptions = buildAvailableTimeOptions(minimumPreferredTime, maximumPreferredTime);
   const selectedPreferredTime = formatTimeInputValue(draft.preferredTime);
   const preferredTimeValue = preferredTimeOptions.includes(selectedPreferredTime) ? selectedPreferredTime : '';
@@ -98,7 +106,7 @@ function CheckoutForm({
                 onChange={onFieldChange}
               />
               <span>Ritiro</span>
-              <small>Disponibile dopo 15 minuti</small>
+              <small>Almeno {PICKUP_LEAD_MINUTES} minuti di preparazione</small>
             </label>
 
             <label className={`ordering-choice-card ${draft.orderType === 'delivery' ? 'is-selected' : ''}`}>
@@ -130,7 +138,8 @@ function CheckoutForm({
         ) : null}
 
         <label className="ordering-field">
-          <span>Orario ritiro / consegna di oggi</span>
+          <span>Orario serale di ritiro o consegna</span>
+          <small>{`Solo dalle ${openingTime} alle ${closingTime}.`}</small>
           <select
             name="preferredTime"
             value={preferredTimeValue}
