@@ -139,7 +139,7 @@ function CheckoutForm({
 
         <label className="ordering-field">
           <span>Orario serale di ritiro o consegna</span>
-          <small>{`Solo dalle ${openingTime} alle ${closingTime}.`}</small>
+          <small>{`Dalle ${openingTime} alle ${closingTime}`}</small>
           <select
             name="preferredTime"
             value={preferredTimeValue}
